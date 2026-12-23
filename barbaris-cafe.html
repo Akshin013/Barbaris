@@ -84,6 +84,26 @@
     .category span { font-size:24px; color:var(--gold); margin-bottom:12px; }
     .category h3 { font-weight:400; font-size:21px; margin:0; }
     .menu-note { text-align:center; color:var(--muted); font:13px Arial,sans-serif; margin:30px 0 0; }
+    .category {
+      width:100%; font-family:inherit; cursor:pointer; color:var(--ink);
+      background:transparent;
+    }
+    .category.active { background:var(--ink); color:#fffaf2; border-color:var(--ink); }
+    .menu-panel {
+      margin-top:24px; padding:30px; border:1px solid var(--line); background:#fbf8f2;
+      animation:panelIn .25s ease both;
+    }
+    .menu-panel[hidden] { display:none; }
+    @keyframes panelIn { from {opacity:0; transform:translateY(8px)} to {opacity:1; transform:translateY(0)} }
+    .menu-panel-top { display:flex; align-items:flex-start; justify-content:space-between; gap:20px; }
+    .menu-panel-top .eyebrow { color:var(--gold); }
+    .menu-panel-top h3 { font-size:clamp(25px,4vw,36px); font-weight:400; margin:8px 0 0; }
+    .menu-close { border:1px solid var(--line); background:transparent; color:var(--ink); width:38px; height:38px; font-size:25px; cursor:pointer; }
+    .menu-empty { margin-top:24px; padding:30px 20px; text-align:center; background:#f2ede4; }
+    .menu-empty-icon { font-size:32px; color:var(--gold); }
+    .menu-empty p { max-width:560px; margin:12px auto 18px; color:var(--muted); line-height:1.8; }
+    .menu-empty a { display:inline-block; color:var(--ink); border-bottom:1px solid var(--gold); padding-bottom:5px; font:12px Arial,sans-serif; letter-spacing:.06em; }
+
     .quote { background:var(--ink); color:#f8f2e9; text-align:center; }
     .quote blockquote { max-width:780px; margin:0 auto; font-size:clamp(25px,4vw,39px); line-height:1.45; font-style:italic; }
     .quote .eyebrow { margin-bottom:25px; }
@@ -162,19 +182,53 @@
           <h2>Наше меню</h2>
           <p>Знакомьтесь с разделами меню. Полный список блюд, состав и актуальные цены можно будет добавить сюда следующим этапом.</p>
         </div>
-        <div class="menu-categories">
-          <a class="category" href="#contacts"><span>❧</span><h3>Холодные закуски</h3></a>
-          <a class="category" href="#contacts"><span>✧</span><h3>Салаты</h3></a>
-          <a class="category" href="#contacts"><span>❖</span><h3>Горячие закуски</h3></a>
-          <a class="category" href="#contacts"><span>♨</span><h3>Супы</h3></a>
-          <a class="category" href="#contacts"><span>✦</span><h3>Горячие блюда</h3></a>
-          <a class="category" href="#contacts"><span>♨</span><h3>Шашлыки и гриль</h3></a>
-          <a class="category" href="#contacts"><span>❧</span><h3>Детское меню</h3></a>
-          <a class="category" href="#contacts"><span>✧</span><h3>Гарниры и соусы</h3></a>
-          <a class="category" href="#contacts"><span>❖</span><h3>Десерты и выпечка</h3></a>
-          <a class="category" href="#contacts"><span>♨</span><h3>Напитки</h3></a>
+        <div class="menu-categories" id="menuCategories">
+          <button class="category" type="button" data-category="cold" aria-expanded="false">
+            <span>❧</span><h3>Холодные закуски</h3>
+          </button>
+          <button class="category" type="button" data-category="salads" aria-expanded="false">
+            <span>✧</span><h3>Салаты</h3>
+          </button>
+          <button class="category" type="button" data-category="hot-snacks" aria-expanded="false">
+            <span>❖</span><h3>Горячие закуски</h3>
+          </button>
+          <button class="category" type="button" data-category="soups" aria-expanded="false">
+            <span>♨</span><h3>Супы</h3>
+          </button>
+          <button class="category" type="button" data-category="hot-dishes" aria-expanded="false">
+            <span>✦</span><h3>Горячие блюда</h3>
+          </button>
+          <button class="category" type="button" data-category="grill" aria-expanded="false">
+            <span>♨</span><h3>Шашлыки и гриль</h3>
+          </button>
+          <button class="category" type="button" data-category="kids" aria-expanded="false">
+            <span>❧</span><h3>Детское меню</h3>
+          </button>
+          <button class="category" type="button" data-category="sides" aria-expanded="false">
+            <span>✧</span><h3>Гарниры и соусы</h3>
+          </button>
+          <button class="category" type="button" data-category="desserts" aria-expanded="false">
+            <span>❖</span><h3>Десерты и выпечка</h3>
+          </button>
+          <button class="category" type="button" data-category="drinks" aria-expanded="false">
+            <span>♨</span><h3>Напитки</h3>
+          </button>
         </div>
-        <p class="menu-note">Актуальность ассортимента и цен уточняйте у сотрудников кафе.</p>
+        <div class="menu-panel" id="menuPanel" hidden aria-live="polite">
+          <div class="menu-panel-top">
+            <div>
+              <div class="eyebrow">Меню кафе «Барбарис»</div>
+              <h3 id="menuPanelTitle"></h3>
+            </div>
+            <button class="menu-close" type="button" id="menuClose" aria-label="Закрыть раздел">×</button>
+          </div>
+          <div class="menu-empty">
+            <div class="menu-empty-icon">❧</div>
+            <p>Раздел открыт. Список блюд, описания, граммовки и цены будут добавлены по утверждённому меню кафе.</p>
+            <a href="tel:+79333375707">Уточнить по телефону: +7 (933) 337-57-07</a>
+          </div>
+        </div>
+        <p class="menu-note">Нажмите на категорию, чтобы открыть её раздел.</p>Актуальность ассортимента и цен уточняйте у сотрудников кафе.</p>
       </div>
     </section>
 
@@ -210,5 +264,193 @@
   </main>
 
   <footer>© 2026 БАРБАРИС · КАФЕ · КРАСНОЯРСК</footer>
+<!-- МЕНЮ «БАРБАРИС»: вставьте весь этот блок прямо перед </body> -->
+<style>
+  #menuPanel { scroll-margin-top:90px; }
+  .dish { display:flex; justify-content:space-between; align-items:baseline; gap:18px; padding:16px 0; border-bottom:1px solid var(--line); }
+  .dish h4 { margin:0; font-size:18px; font-weight:400; }
+  .dish p { margin:5px 0 0; color:var(--muted); font:13px/1.6 Arial,sans-serif; }
+  .dish b { white-space:nowrap; font-size:17px; font-weight:400; }
+  .dish-group { margin:30px 0 0; color:var(--gold); font-weight:400; font-size:22px; }
+</style>
+<script>
+(() => {
+// Одна строка: Название|Состав|Вес или количество|Цена. Строка с # — подзаголовок.
+const MENU = {
+cold: `
+Ассорти из свежих овощей|Помидоры, огурцы, перец болгарский|450 г|350
+Домашние маринады и соленья|Огурцы, помидор, капуста микс, перец острый, чеснок|400 г|350
+Деликатесная тарелка|Индейка копчёная, говяжий язык, говядина копчёная, салями, горчичный соус|340 г|700
+Ассорти европейских сыров|Дор-блю, гауда, бри, пармезан, фета, грецкий орех|280 г|660
+Брынза с зеленью|Брынза, кинза, петрушка, укроп, зелёный лук, базилик|300/100 г|450
+Рыбное ассорти|Сёмга с/с, масляная х/к, форель копчёная|300 г|990
+Сациви с курицей|Куриное филе в ореховом соусе|270 г|390
+Говяжий язык с горчицей||150/50 г|380
+Рулеты из баклажана|Обжаренные баклажаны с орехово-сырной начинкой|220 г|370
+Созьма|Творожная масса с зеленью|150 г|250
+Помидоры||2 шт.|350
+Огурцы||2 шт.|350
+Брынза||200 г|250`,
+salads: `
+Чобан салат|Помидоры, огурцы, зелень, лук, брынза, растительное масло, лимон|280 г|380
+Салат Тбилиси|Телятина, красный лук, зелень, чеснок, фасоль, зёрна граната, болгарский перец, оливковое масло, лимонный сок|340 г|440
+Хрустящий баклажан|Баклажан, помидор, кинза, устричный соус, кунжут, творожный сыр|300 г|430
+Хрустящие шампиньоны с мандарином|Шампиньоны, помидор, мандарин, азиатская заправка, зелёный лук, кинза, кунжут|280 г|450
+Грузинский салат с зелёной аджикой|Сочные помидоры, огурцы, зелень, красный лук, оливковое масло, гранатовый соус, грецкий орех|310 г|400
+Цезарь с курицей|Куриное филе, айсберг, листья салата, черри, сухарики, пармезан, соус «Цезарь»|320 г|480
+Цезарь с креветками|Тигровые креветки, айсберг, листья салата, черри, сухарики, пармезан, соус «Цезарь»|290 г|560
+Салат мангал|Запечённые на углях помидор, баклажан, перец, зелень, лук, оливковое масло|200 г|330
+Салат по-бакински с вишней|Узбекские помидоры, вишня без косточек, красный лук, фирменный соус, базилик, кунжут|250 г|450
+Салат с телячьим языком|Отварной язык, помидоры, огурцы маринованные, листья салата, пармезан, азиатская заправка, кунжут|300 г|490
+Салат английский|Куриное филе, шампиньоны, грецкий орех, солёные огурцы, майонез, специи, укроп|250 г|390`,
+'hot-snacks': `
+Кутаб на мангале с мясом|Лаваш, говяжий фарш, специи, зелень, сыр, помидор|300 г|350
+Кутаб на мангале с брынзой и зеленью|Лаваш, микс из зелени, шпинат, брынза|300 г|300
+Дюрум с курицей|Кебаб из курицы, помидор, красный лук, авторский соус, лаваш|400 г|510
+Сырные шарики с ягодным соусом||200/50 г|380
+Креветки на гриле|Подаются с лимоном и сладким соусом|150 г|610`,
+soups: `
+Куриный суп с лапшой|Куриное филе, лапша домашняя, морковь, лук, куриный бульон, зелень|400 г|300
+Суп харчо|Говядина, помидоры, перец, чеснок, рис, специи, грецкие орехи, кинза, хмели-сунели|400 г|370
+Грибной крем-суп|Шампиньоны, лук, морковь, картофель, сливки|350 г|320
+Шурпа с говядиной|Говядина, нут, морковь, лук репчатый, шафран, зира, болгарский перец|400 г|390
+Уха с сёмгой и креветками||400 г|490`,
+'hot-dishes': `
+Долма из виноградных листьев|Фарш говяжий, фарш бараний, виноградные листья, рис, сметана|300 г|450
+Узбекский плов|Традиционный плов с говядиной|450 г|400
+Плов с куриным филе и вишней|Куриное филе, вишня, лук, зёрна граната, рис, сливочное масло|450 г|490
+Куриный шницель с сыром|Куриный шницель, сыр, микс салата, соус тар-тар|400 г|490
+Чахохбили с курицей|Филе куриного бедра, помидоры, лук, чеснок, томат|300 г|490
+Телятина по-домашнему|Телятина, картофель, помидоры, перец, лук, специи|300 г|480
+Буглама из ягнёнка|Томлёная баранина, разноцветный перец, лук, зелень|300 г|460
+Лапша с говядиной|Говядина, болгарский перец, лапша гречневая, лук, зелень, чеснок, тайский соус, кунжут|450 г|470
+Фетучини с креветками в соусе песто|Креветки, спагетти, соус песто, чеснок, сливки, пармезан|370 г|550
+Фетучини с курицей и грибами|Куриное филе, шампиньоны, сливки, фетучини, специи|400 г|430`,
+grill: `
+Мякоть баранины||270 г|690
+Баранья корейка||270 г|750
+Баранина «семечки»||270 г|450
+Баранина, почечная часть||280 г|650
+Печень с курдюком||270 г|470
+Шашлык из свиной шеи||270 г|520
+Шашлык из мякоти телятины||270 г|670
+Шашлык из куриного филе||250 г|470
+Шашлык из куриных крыльев||250 г|420
+Цыплёнок на решётке||1 шт.|700
+Люля-кебаб из баранины||250 г|580
+Люля-кебаб из курицы||250 г|440
+Люля-кебаб из креветок||220 г|700
+Сибас на углях||1 шт.|850
+Дорадо на углях||1 шт.|900
+Стейк из сёмги||100 г|390
+Шашлык из грибов||250 г|280
+Помидор на углях||1 шт.|180
+Баклажан на углях||200 г|200
+Кабачки на углях||200 г|200
+Перец на углях||1 шт.|180
+Молодой картофель на углях||250 г|180`,
+kids: `
+Шашлычки куриные на шпажке|||350
+Шашлычки говяжьи на шпажке|||400
+Наггетсы||6/9 шт.|150/200
+Фри с пармезаном||200 г|250
+Куриный супчик с тефтелями||300 г|310
+Супчик с пельмешками|||300`,
+sides: `
+#Гарниры
+Рис с шафраном||200 г|190
+Картофель фри||150 г|180
+Картофель по-деревенски||200 г|250
+Брокколи||150 г|250
+Цветная капуста||150 г|250
+#Соусы
+Шашлычный|||80
+Чесночный|||80
+Сырный|||80
+Тар-тар|||80
+Гранатовый|||100
+Ткемали|||80
+Гатык|||100`,
+desserts: `
+#Десерты
+Пахлава «Бакинская»||1 шт.|200
+Мутаки||2 шт.|200
+Мороженое в ассортименте|3 шарика||210
+Фруктовая нарезка||1 кг|1000
+Варенье в ассортименте||200 г|350
+#Выпечка
+Лаваш тонкий|||80
+Лепёшка тандырная|||100
+Чёрный хлеб|||60`,
+drinks: `
+Айран||250 мл / 1 л|100/350
+Морс домашний||250 мл / 1 л|100/350
+Лимонад в ассортименте||0,5 л|180
+Карачинская с газом||0,5 л|150
+Боржоми с газом||0,5 л|190
+Вода без газа||0,5 л|100
+Сок в ассортименте||250 мл / 1 л|100/350
+Чай в чайнике «Кавказский» с травами|||250
+Чай в чайнике зелёный|||250
+Чай в чашке зелёный / чёрный|||150/450`
+};
+
+const panel = document.getElementById('menuPanel');
+const list = panel.querySelector('.menu-empty');
+list.className = 'dish-list';
+
+const render = (text) => text.trim().split('\n').map((line) => {
+  if (line.startsWith('#')) return `<h4 class="dish-group">${line.slice(1)}</h4>`;
+  const [name, about, size, price] = line.split('|');
+  const details = [about, size].filter(Boolean).join(' · ');
+  return `<div class="dish"><div><h4>${name}</h4>${details ? `<p>${details}</p>` : ''}</div><b>${price} ₽</b></div>`;
+}).join('');
+
+document.getElementById('menuCategories').addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-category]');
+  if (!button) return;
+  list.innerHTML = render(MENU[button.dataset.category]);
+  panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+// Обновляем старые тексты-заглушки
+document.querySelector('#menu .section-head p').textContent = 'Выберите раздел, чтобы посмотреть блюда и цены.';
+document.querySelector('.menu-note').textContent = 'Нажмите на категорию, чтобы открыть её. Актуальность ассортимента и цен уточняйте у сотрудников кафе.';
+const tail = document.querySelector('.menu-note').nextSibling;
+if (tail && tail.nodeType === 3) tail.remove(); // лишняя строка после подписи
+})();
+</script>
+  <script>
+    (() => {
+      const categories = document.getElementById('menuCategories');
+      const panel = document.getElementById('menuPanel');
+      const title = document.getElementById('menuPanelTitle');
+      const close = document.getElementById('menuClose');
+      if (!categories || !panel || !title || !close) return;
+
+      categories.addEventListener('click', (event) => {
+        const button = event.target.closest('button[data-category]');
+        if (!button) return;
+
+        categories.querySelectorAll('.category').forEach((item) => {
+          const selected = item === button;
+          item.classList.toggle('active', selected);
+          item.setAttribute('aria-expanded', selected ? 'true' : 'false');
+        });
+
+        title.textContent = button.querySelector('h3').textContent;
+        panel.hidden = false;
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      close.addEventListener('click', () => {
+        panel.hidden = true;
+        categories.querySelectorAll('.category').forEach((item) => {
+          item.classList.remove('active');
+          item.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
